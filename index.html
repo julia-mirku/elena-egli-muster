@@ -873,5 +873,6 @@ document.querySelectorAll(SEL).forEach(function(el){
 });
 })();
 </script>
+<script>(function(){var si=document.querySelector('.toner .scene img'),sh=document.querySelector('.toner .sheen');if(!si||!sh)return;function sm(){var u=si.currentSrc||si.src;if(u){sh.style.webkitMaskImage=sh.style.maskImage='url("'+u+'")'}}si.addEventListener('load',sm);if(si.complete)sm();addEventListener('resize',function(){clearTimeout(sm.t);sm.t=setTimeout(sm,200)})})();</script>
 </body>
 </html>
