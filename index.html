@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de" data-l="de" translate="no">
+<html lang="de" data-l="de" translate="no" class="ideas">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -116,6 +116,77 @@ nav.main a:hover{color:var(--color-ink)}
   }
 }
 @keyframes tonerwash{from{-webkit-mask-position:0 100%;mask-position:0 100%}to{-webkit-mask-position:0 0;mask-position:0 0}}
+
+/* ideas switch: Julia compares the page with and without the four ideas */
+html:not(.ideas) .idea{display:none!important}
+.ideas .bafoot{display:none}
+.ideasw{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 14px;border-radius:var(--radius-pill);background:#2e1621;border:1px solid rgba(246,237,228,.22);color:#f6ede4;font-size:14px;box-shadow:0 6px 24px rgba(20,8,14,.35)}
+.ideasw .iswl{margin-right:6px;color:#e4d6cf}
+.ideasw button{font:inherit;color:inherit;background:none;border:0;min-height:36px;padding:0 14px;border-radius:var(--radius-pill);cursor:pointer;position:relative}
+.ideasw button::after{content:"";position:absolute;inset:-4px -2px}
+.ideasw button[aria-pressed="true"]{background:#f6ede4;color:#2e1621}
+.ideasw button:focus-visible{outline:2px solid #f3dcb8;outline-offset:2px}
+
+/* idea: shade fan in the hero */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fan{margin-top:28px}
+.fanlab{margin:0 0 6px;font-size:15px;color:var(--color-ink-2)}
+.fanname b{display:none;font-weight:500;color:var(--color-ink)}
+.fanrow{display:flex;gap:8px;align-items:flex-end;padding-top:14px}
+.fs{position:relative;flex:none;width:36px;height:96px;border-radius:18px 18px 10px 10px;overflow:hidden;cursor:pointer;transform-origin:50% 160%;transform:rotate(calc((var(--i) - 3.5) * 3deg));box-shadow:0 0 0 1px var(--color-rule-2);transition:transform var(--dur-short) var(--ease-out),box-shadow var(--dur-short) var(--ease-out)}
+.fs img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.fs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}
+.fs:hover{transform:rotate(calc((var(--i) - 3.5) * 3deg)) translateY(-4px)}
+.fs:has(input:checked){transform:rotate(calc((var(--i) - 3.5) * 3deg)) translateY(-12px);box-shadow:0 0 0 2px var(--color-accent)}
+.fs:has(input:focus-visible){outline:2px solid var(--color-focus);outline-offset:3px}
+.hero .shade{display:none;position:absolute;inset:0}
+.hero .shade img{width:100%;height:100%;object-fit:cover}
+@keyframes shadein{from{opacity:0}}
+.ideas .hero:has(.fan input:checked:not(#t-golden)) .pearlhair{display:none!important}
+.hero:has(#t-creamy:checked) .fanname [data-k="creamy"]{display:inline}
+.hero:has(#t-ice:checked) .fanname [data-k="ice"]{display:inline}
+.hero:has(#t-pearl:checked) .fanname [data-k="pearl"]{display:inline}
+.hero:has(#t-ash:checked) .fanname [data-k="ash"]{display:inline}
+.hero:has(#t-golden:checked) .fanname [data-k="golden"]{display:inline}
+.hero:has(#t-bronde:checked) .fanname [data-k="bronde"]{display:inline}
+.hero:has(#t-copper:checked) .fanname [data-k="copper"]{display:inline}
+.hero:has(#t-choc:checked) .fanname [data-k="choc"]{display:inline}
+.ideas .hero:has(#t-creamy:checked) .s-creamy{display:block}
+.ideas .hero:has(#t-ice:checked) .s-ice{display:block}
+.ideas .hero:has(#t-pearl:checked) .s-pearl{display:block}
+.ideas .hero:has(#t-ash:checked) .s-ash{display:block}
+.ideas .hero:has(#t-bronde:checked) .s-bronde{display:block}
+.ideas .hero:has(#t-copper:checked) .s-copper{display:block}
+.ideas .hero:has(#t-choc:checked) .s-choc{display:block}
+@media (prefers-reduced-motion:no-preference){.hero .shade{animation:shadein var(--dur-long) var(--ease-out)}}
+
+/* idea: the root grows out in the caramel block */
+@property --root{syntax:"<percentage>";inherits:true;initial-value:0%}
+.grow{margin:0;display:grid;gap:12px}
+.grow figcaption{font-size:14px;font-weight:500;color:var(--color-ink)}
+.grows{display:grid;gap:10px}
+.gr{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;gap:12px;font-size:14px;color:var(--color-ink-2);--root:var(--to)}
+.gr i{display:block;height:24px;clip-path:polygon(0 0,93% 26%,100% 50%,93% 74%,0 100%);border-radius:4px 0 0 4px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 1px,transparent 1px 3px),linear-gradient(90deg,#4a2c22 0,#5a3826 var(--root),#a8784e calc(var(--root) + 9%),#e3c393 calc(var(--root) + 26%),#f4e4c4 100%)}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .grows{view-timeline:--grow block}
+    .gr{animation:rootgrow linear both;animation-timeline:--grow;animation-range:entry 90% cover 55%}
+  }
+}
+@keyframes rootgrow{from{--root:0%}to{--root:var(--to)}}
+
+/* idea: ask for a similar result under each before and after */
+.ideas .bacard{grid-template-rows:auto 1fr auto;align-content:stretch}
+.baask{justify-self:start}
+
+/* idea: first appointment in three steps */
+.steps{padding:var(--sec) 0 0}
+.sgrid{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.scard{display:flex;flex-direction:column;gap:14px;padding:32px;border-radius:var(--radius-card);background:var(--color-paper-2);border:1px solid var(--color-rule)}
+.sn{font:300 44px/1 var(--font-display);color:var(--color-accent)}
+.scard h3{font-size:26px}
+.scard p{margin:0;color:var(--color-ink-2)}
+.stepcta{margin-top:32px}
 
 /* works with strands */
 .works{padding:var(--sec) 0}
@@ -357,6 +428,16 @@ footer{padding:40px 0 56px}
   .hero .scene{position:relative;inset:auto;height:min(42svh,92vw);min-height:250px}
   .hero .scene img{object-position:50% 12%}
   .hero .pearlhair{animation-range:0 22svh}
+  .fanrow{gap:5px}
+  .fs{width:32px;height:84px}
+  .fanrow{padding-left:6px}
+  .htext{display:flex;flex-direction:column}
+  .fan{order:-1;margin:0 0 18px}
+  .fanlab{font-size:14px}
+  .sgrid{grid-template-columns:minmax(0,1fr);margin-top:28px}
+  .scard{padding:24px}
+  .gr{grid-template-columns:76px minmax(0,1fr)}
+  .ideasw{left:10px;bottom:10px;font-size:13px}
   .htext{padding:20px 0 40px}
   .hero h1{font-size:clamp(36px,10.4vw,44px);line-height:1.04}
   .hero .lead{font-size:16px;margin-top:12px}
@@ -430,7 +511,7 @@ footer{padding:40px 0 56px}
 
 <main id="start">
 <section class="hero">
-  <div class="scene"><picture><source media="(max-width:1100px)" srcset="img/hero_hair_p.jpg" width="900" height="911"><img src="img/hero_hair.jpg" srcset="img/hero_hair_m.jpg 1400w, img/hero_hair.jpg 2400w" sizes="100vw" alt="" width="2400" height="1053" fetchpriority="high"></picture><picture class="pearlhair" aria-hidden="true"><source media="(max-width:1100px)" srcset="img/hero_pearl_p.jpg" width="900" height="911"><img src="img/hero_pearl.jpg" srcset="img/hero_pearl_m.jpg 1400w, img/hero_pearl.jpg 2400w" sizes="100vw" alt="" width="2400" height="1053" loading="lazy" decoding="async"></picture></div>
+  <div class="scene"><picture><source media="(max-width:1100px)" srcset="img/hero_hair_p.jpg" width="900" height="911"><img src="img/hero_hair.jpg" srcset="img/hero_hair_m.jpg 1400w, img/hero_hair.jpg 2400w" sizes="100vw" alt="" width="2400" height="1053" fetchpriority="high"></picture><picture class="pearlhair" aria-hidden="true"><source media="(max-width:1100px)" srcset="img/hero_pearl_p.jpg" width="900" height="911"><img src="img/hero_pearl.jpg" srcset="img/hero_pearl_m.jpg 1400w, img/hero_pearl.jpg 2400w" sizes="100vw" alt="" width="2400" height="1053" loading="lazy" decoding="async"></picture><picture class="shade s-creamy" aria-hidden="true"><source media="(max-width:1100px)" srcset="img/hero_creamy_p.jpg" width="900" height="911"><img src="img/hero_creamy.jpg" srcset="img/hero_creamy_m.jpg 1400w, img/hero_creamy.jpg 2400w" sizes="100vw" alt="" width="2400" height="1053" loading="lazy" decoding="async"></picture><picture class="shade s-ice" aria-hidden="true"><source media="(max-width:1100px)" srcset="img/hero_ice_p.jpg" width="900" height="911"><img src="img/hero_ice.jpg" srcset="img/hero_ice_m.jpg 1400w, img/hero_ice.jpg 2400w" sizes="100vw" alt="" width="2400" height="1053" loading="lazy" decoding="async"></picture><picture class="shade s-pearl" aria-hidden="true"><source media="(max-width:1100px)" srcset="img/hero_pearl_p.jpg" width="900" height="911"><img src="img/hero_pearl.jpg" srcset="img/hero_pearl_m.jpg 1400w, img/hero_pearl.jpg 2400w" sizes="100vw" alt="" width="2400" height="1053" loading="lazy" decoding="async"></picture><picture class="shade s-ash" aria-hidden="true"><source media="(max-width:1100px)" srcset="img/hero_ash_p.jpg" width="900" height="911"><img src="img/hero_ash.jpg" srcset="img/hero_ash_m.jpg 1400w, img/hero_ash.jpg 2400w" sizes="100vw" alt="" width="2400" height="1053" loading="lazy" decoding="async"></picture><picture class="shade s-bronde" aria-hidden="true"><source media="(max-width:1100px)" srcset="img/hero_bronde_p.jpg" width="900" height="911"><img src="img/hero_bronde.jpg" srcset="img/hero_bronde_m.jpg 1400w, img/hero_bronde.jpg 2400w" sizes="100vw" alt="" width="2400" height="1053" loading="lazy" decoding="async"></picture><picture class="shade s-copper" aria-hidden="true"><source media="(max-width:1100px)" srcset="img/hero_copper_p.jpg" width="900" height="911"><img src="img/hero_copper.jpg" srcset="img/hero_copper_m.jpg 1400w, img/hero_copper.jpg 2400w" sizes="100vw" alt="" width="2400" height="1053" loading="lazy" decoding="async"></picture><picture class="shade s-choc" aria-hidden="true"><source media="(max-width:1100px)" srcset="img/hero_choc_p.jpg" width="900" height="911"><img src="img/hero_choc.jpg" srcset="img/hero_choc_m.jpg 1400w, img/hero_choc.jpg 2400w" sizes="100vw" alt="" width="2400" height="1053" loading="lazy" decoding="async"></picture></div>
   <div class="wrap">
     <div class="htext">
       <h1><span lang="de">Farbe, die schön herauswächst</span><span lang="en">Colour that grows out beautifully</span><span lang="ru">Цвет, который красиво отрастает</span></h1>
@@ -440,6 +521,10 @@ footer{padding:40px 0 56px}
         <a class="btn ghost" href="#arbeiten"><span lang="de">Meine Arbeiten</span><span lang="en">My work</span><span lang="ru">Мои работы</span></a>
       </div>
       <p class="open"><span lang="de">Nehme neue Kundinnen an</span><span lang="en">Accepting new clients</span><span lang="ru">Принимаю новых клиенток</span></p>
+      <div class="fan idea" role="radiogroup" aria-label="Farbton ausprobieren" data-i18n="aria-label" data-de="Farbton ausprobieren" data-en="Try a shade" data-ru="Примерить оттенок">
+        <p class="fanlab"><span lang="de">Farbton ausprobieren:</span><span lang="en">Try a shade:</span><span lang="ru">Примерить оттенок:</span> <span class="fanname"><b data-k="creamy"><span lang="de">Cremeblond</span><span lang="en">Creamy Blonde</span><span lang="ru">Кремовый блонд</span></b><b data-k="ice"><span lang="de">Ice-Cream-Blond</span><span lang="en">Ice Cream Blonde</span><span lang="ru">Блонд «пломбир»</span></b><b data-k="pearl"><span lang="de">Perlblond</span><span lang="en">Pearl Blonde</span><span lang="ru">Жемчужный блонд</span></b><b data-k="ash"><span lang="de">Aschblond</span><span lang="en">Ash Blonde</span><span lang="ru">Пепельный блонд</span></b><b data-k="golden"><span lang="de">Goldblond</span><span lang="en">Golden Blonde</span><span lang="ru">Золотистый блонд</span></b><b data-k="bronde"><span lang="de">Bronde</span><span lang="en">Bronde</span><span lang="ru">Бронд</span></b><b data-k="copper"><span lang="de">Kupfer-Karamell</span><span lang="en">Copper Caramel</span><span lang="ru">Медная карамель</span></b><b data-k="choc"><span lang="de">Schoko-Brünett</span><span lang="en">Chocolate Brunette</span><span lang="ru">Шоколадный брюнет</span></b></span></p>
+        <div class="fanrow"><label class="fs" style="--i:0"><input type="radio" name="tone" id="t-creamy" value="creamy"><img src="img/strand_creamy.jpg" alt="" width="120" height="858"><span class="vh"><span lang="de">Cremeblond</span><span lang="en">Creamy Blonde</span><span lang="ru">Кремовый блонд</span></span></label><label class="fs" style="--i:1"><input type="radio" name="tone" id="t-ice" value="ice"><img src="img/strand_ice.jpg" alt="" width="120" height="858"><span class="vh"><span lang="de">Ice-Cream-Blond</span><span lang="en">Ice Cream Blonde</span><span lang="ru">Блонд «пломбир»</span></span></label><label class="fs" style="--i:2"><input type="radio" name="tone" id="t-pearl" value="pearl"><img src="img/strand_pearl.jpg" alt="" width="120" height="858"><span class="vh"><span lang="de">Perlblond</span><span lang="en">Pearl Blonde</span><span lang="ru">Жемчужный блонд</span></span></label><label class="fs" style="--i:3"><input type="radio" name="tone" id="t-ash" value="ash"><img src="img/strand_ash.jpg" alt="" width="120" height="858"><span class="vh"><span lang="de">Aschblond</span><span lang="en">Ash Blonde</span><span lang="ru">Пепельный блонд</span></span></label><label class="fs" style="--i:4"><input type="radio" name="tone" id="t-golden" value="golden" checked><img src="img/strand_golden.jpg" alt="" width="120" height="858"><span class="vh"><span lang="de">Goldblond</span><span lang="en">Golden Blonde</span><span lang="ru">Золотистый блонд</span></span></label><label class="fs" style="--i:5"><input type="radio" name="tone" id="t-bronde" value="bronde"><img src="img/strand_bronde.jpg" alt="" width="120" height="858"><span class="vh"><span lang="de">Bronde</span><span lang="en">Bronde</span><span lang="ru">Бронд</span></span></label><label class="fs" style="--i:6"><input type="radio" name="tone" id="t-copper" value="copper"><img src="img/strand_copper.jpg" alt="" width="120" height="858"><span class="vh"><span lang="de">Kupfer-Karamell</span><span lang="en">Copper Caramel</span><span lang="ru">Медная карамель</span></span></label><label class="fs" style="--i:7"><input type="radio" name="tone" id="t-choc" value="choc"><img src="img/strand_choc.jpg" alt="" width="120" height="858"><span class="vh"><span lang="de">Schoko-Brünett</span><span lang="en">Chocolate Brunette</span><span lang="ru">Шоколадный брюнет</span></span></label></div>
+      </div>
     </div>
   </div>
 </section>
@@ -484,9 +569,9 @@ footer{padding:40px 0 56px}
       <h2><span lang="de">Vorher und nachher</span><span lang="en">Before and after</span><span lang="ru">До и после</span></h2>
       <p class="lead"><span lang="de">Ziehen Sie den Regler über das Foto</span><span lang="en">Drag the handle across the photo</span><span lang="ru">Передвиньте ползунок, чтобы сравнить</span></p>
     </div>
-    <div class="bagrid"><figure class="bacard rv"><div class="cmp"><img src="img/ba1_before.jpg" alt="" loading="lazy" width="600" height="1066"><img class="after" src="img/ba1_after.jpg" alt="" loading="lazy" width="600" height="1066"><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span><span class="tag l"><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></span><span class="tag r"><span lang="de">Nachher</span><span lang="en">After</span><span lang="ru">После</span></span><input type="range" min="0" max="100" value="50" data-lde="Vorher und nachher: Ice-Cream-Blond" data-len="Before and after: Ice cream blonde" data-lru="До и после: Блонд «пломбир»"></div><figcaption><b><span lang="de">Ice-Cream-Blond</span><span lang="en">Ice cream blonde</span><span lang="ru">Блонд «пломбир»</span></b><span><span lang="de">Das Blond war seit anderthalb Jahren nicht mehr aufgefrischt worden und hatte einen starken Gelbstich. Eine einfache Korrektur reichte nicht: neue Formeln, komplette Coloration.</span><span lang="en">Her blonde had been growing out for a year and a half and had turned brassy. A quick fix wasn’t enough, so I reformulated and did a full colour.</span><span lang="ru">Блонд отрастал полтора года и сильно ушёл в желтизну. Простой коррекции было недостаточно — понадобились новые формулы и полное окрашивание.</span></span></figcaption></figure>
-<figure class="bacard rv"><div class="cmp"><img src="img/ba2_before.jpg" alt="" loading="lazy" width="600" height="1066"><img class="after" src="img/ba2_after.jpg" alt="" loading="lazy" width="600" height="1066"><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span><span class="tag l"><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></span><span class="tag r"><span lang="de">Nachher</span><span lang="en">After</span><span lang="ru">После</span></span><input type="range" min="0" max="100" value="50" data-lde="Vorher und nachher: Farbkorrektur" data-len="Before and after: Colour correction" data-lru="До и после: Коррекция цвета"></div><figcaption><b><span lang="de">Farbkorrektur</span><span lang="en">Colour correction</span><span lang="ru">Коррекция цвета</span></b><span><span lang="de">Schwierige Ausgangslage mit starkem Orangestich. Das Ergebnis: ein ruhiger, kühler Beigeton.</span><span lang="en">A tricky starting point with lots of orange, finished as a soft, cool beige.</span><span lang="ru">Сложная исходная ситуация: волосы сильно отдавали в рыжину. В итоге — спокойный холодный бежевый оттенок.</span></span></figcaption></figure>
-<figure class="bacard rv"><div class="cmp"><img src="img/ba3_before.jpg" alt="" loading="lazy" width="600" height="1066"><img class="after" src="img/ba3_after.jpg" alt="" loading="lazy" width="600" height="1066"><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span><span class="tag l"><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></span><span class="tag r"><span lang="de">Nachher</span><span lang="en">After</span><span lang="ru">После</span></span><input type="range" min="0" max="100" value="50" data-lde="Vorher und nachher: Erste graue Haare" data-len="Before and after: Early greys" data-lru="До и после: Ранняя седина"></div><figcaption><b><span lang="de">Erste graue Haare</span><span lang="en">Early greys</span><span lang="ru">Ранняя седина</span></b><span><span lang="de">Die ersten grauen Haare störten sie, sie wünschte sich Glanz und Tiefe. So sieht es heute aus.</span><span lang="en">She didn’t like her early greys and wanted shine and dimension. Here’s the result.</span><span lang="ru">Клиентку беспокоила ранняя седина, ей хотелось блеска и глубокого цвета. Вот результат.</span></span></figcaption></figure></div>
+    <div class="bagrid"><figure class="bacard rv"><div class="cmp"><img src="img/ba1_before.jpg" alt="" loading="lazy" width="600" height="1066"><img class="after" src="img/ba1_after.jpg" alt="" loading="lazy" width="600" height="1066"><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span><span class="tag l"><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></span><span class="tag r"><span lang="de">Nachher</span><span lang="en">After</span><span lang="ru">После</span></span><input type="range" min="0" max="100" value="50" data-lde="Vorher und nachher: Ice-Cream-Blond" data-len="Before and after: Ice cream blonde" data-lru="До и после: Блонд «пломбир»"></div><figcaption><b><span lang="de">Ice-Cream-Blond</span><span lang="en">Ice cream blonde</span><span lang="ru">Блонд «пломбир»</span></b><span><span lang="de">Das Blond war seit anderthalb Jahren nicht mehr aufgefrischt worden und hatte einen starken Gelbstich. Eine einfache Korrektur reichte nicht: neue Formeln, komplette Coloration.</span><span lang="en">Her blonde had been growing out for a year and a half and had turned brassy. A quick fix wasn’t enough, so I reformulated and did a full colour.</span><span lang="ru">Блонд отрастал полтора года и сильно ушёл в желтизну. Простой коррекции было недостаточно — понадобились новые формулы и полное окрашивание.</span></span></figcaption><a class="btn ghost baask idea" href="https://ig.me/m/elenavasilevskaya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span lang="de">Ähnliches Ergebnis anfragen</span><span lang="en">Ask for a similar result</span><span lang="ru">Хочу такой же результат</span></a></figure>
+<figure class="bacard rv"><div class="cmp"><img src="img/ba2_before.jpg" alt="" loading="lazy" width="600" height="1066"><img class="after" src="img/ba2_after.jpg" alt="" loading="lazy" width="600" height="1066"><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span><span class="tag l"><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></span><span class="tag r"><span lang="de">Nachher</span><span lang="en">After</span><span lang="ru">После</span></span><input type="range" min="0" max="100" value="50" data-lde="Vorher und nachher: Farbkorrektur" data-len="Before and after: Colour correction" data-lru="До и после: Коррекция цвета"></div><figcaption><b><span lang="de">Farbkorrektur</span><span lang="en">Colour correction</span><span lang="ru">Коррекция цвета</span></b><span><span lang="de">Schwierige Ausgangslage mit starkem Orangestich. Das Ergebnis: ein ruhiger, kühler Beigeton.</span><span lang="en">A tricky starting point with lots of orange, finished as a soft, cool beige.</span><span lang="ru">Сложная исходная ситуация: волосы сильно отдавали в рыжину. В итоге — спокойный холодный бежевый оттенок.</span></span></figcaption><a class="btn ghost baask idea" href="https://ig.me/m/elenavasilevskaya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span lang="de">Ähnliches Ergebnis anfragen</span><span lang="en">Ask for a similar result</span><span lang="ru">Хочу такой же результат</span></a></figure>
+<figure class="bacard rv"><div class="cmp"><img src="img/ba3_before.jpg" alt="" loading="lazy" width="600" height="1066"><img class="after" src="img/ba3_after.jpg" alt="" loading="lazy" width="600" height="1066"><span class="bar"></span><span class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span><span class="tag l"><span lang="de">Vorher</span><span lang="en">Before</span><span lang="ru">До</span></span><span class="tag r"><span lang="de">Nachher</span><span lang="en">After</span><span lang="ru">После</span></span><input type="range" min="0" max="100" value="50" data-lde="Vorher und nachher: Erste graue Haare" data-len="Before and after: Early greys" data-lru="До и после: Ранняя седина"></div><figcaption><b><span lang="de">Erste graue Haare</span><span lang="en">Early greys</span><span lang="ru">Ранняя седина</span></b><span><span lang="de">Die ersten grauen Haare störten sie, sie wünschte sich Glanz und Tiefe. So sieht es heute aus.</span><span lang="en">She didn’t like her early greys and wanted shine and dimension. Here’s the result.</span><span lang="ru">Клиентку беспокоила ранняя седина, ей хотелось блеска и глубокого цвета. Вот результат.</span></span></figcaption><a class="btn ghost baask idea" href="https://ig.me/m/elenavasilevskaya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span lang="de">Ähnliches Ergebnis anfragen</span><span lang="en">Ask for a similar result</span><span lang="ru">Хочу такой же результат</span></a></figure></div>
     <div class="bafoot rv"><a class="btn solid" href="https://ig.me/m/elenavasilevskaya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span lang="de">Termin anfragen</span><span lang="en">Request an appointment</span><span lang="ru">Записаться</span></a></div>
   </div>
 </section>
@@ -497,6 +582,14 @@ footer{padding:40px 0 56px}
     <div class="txt rv">
       <h2><span lang="de">Sechs Monate später</span><span lang="en">Six months later</span><span lang="ru">Полгода спустя</span></h2>
       <blockquote><span lang="de">«Eine schöne Haarfarbe zeigt sich nicht nur, wenn Sie den Salon verlassen, sondern auch darin, wie sie herauswächst und wie sie Monate später aussieht.»</span><span lang="en">“Great colour isn’t just about how it looks when you leave the salon. It’s about how it grows out and how it still looks months later.”</span><span lang="ru">«Красивый цвет — это не только то, каким он выглядит в день, когда вы выходите из салона, но и то, как он отрастает и смотрится спустя месяцы».</span></blockquote>
+      <figure class="grow idea">
+        <figcaption><span lang="de">So wächst die Farbe heraus</span><span lang="en">How the colour grows out</span><span lang="ru">Как отрастает цвет</span></figcaption>
+        <div class="grows">
+          <div class="gr" style="--to:0%"><span><span lang="de">Tag 1</span><span lang="en">Day 1</span><span lang="ru">День 1</span></span><i></i></div>
+          <div class="gr" style="--to:9%"><span><span lang="de">3 Monate</span><span lang="en">3 months</span><span lang="ru">3 месяца</span></span><i></i></div>
+          <div class="gr" style="--to:18%"><span><span lang="de">6 Monate</span><span lang="en">6 months</span><span lang="ru">6 месяцев</span></span><i></i></div>
+        </div>
+      </figure>
       <p class="by"><b><span lang="de">Elena</span><span lang="en">Elena</span><span lang="ru">Елена</span></b> <span lang="de">zu diesem Airtouch: mit Farbe statt Blondierung gemacht, nach sechs Monaten nur nachgeschnitten</span><span lang="en">on this AirTouch: done with colour rather than bleach, and six months on it has only needed a trim</span><span lang="ru">об этом аиртаче: сделан краской, без осветляющего порошка; через полгода понадобилась только стрижка</span></p>
       <div class="sixcta"><a class="btn solid" href="https://ig.me/m/elenavasilevskaya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span lang="de">Termin anfragen</span><span lang="en">Request an appointment</span><span lang="ru">Записаться</span></a></div>
     </div>
@@ -529,6 +622,20 @@ footer{padding:40px 0 56px}
       <p><span lang="de">Der genaue Preis hängt von Technik und Haarlänge ab. Schreiben Sie mir, dann sage ich Ihnen vorab, mit welchem Preis Sie rechnen können.</span><span lang="en">The exact price depends on the technique and your hair length. Send me a message and I’ll give you a quote beforehand.</span><span lang="ru">Точная стоимость зависит от техники и длины волос. Напишите мне — и я заранее назову ориентировочную цену.</span></p>
       <a class="btn solid" href="https://ig.me/m/elenavasilevskaya" target="_blank" rel="noopener"><span lang="de">Preis anfragen</span><span lang="en">Get a quote</span><span lang="ru">Узнать цену</span></a>
     </div>
+  </div>
+</section>
+
+<section class="steps idea" id="erster-termin">
+  <div class="wrap">
+    <div class="shead rv">
+      <h2><span lang="de">So läuft der erste Termin</span><span lang="en">Your first appointment</span><span lang="ru">Как проходит первая запись</span></h2>
+    </div>
+    <ol class="sgrid">
+      <li class="scard rv"><span class="sn">1</span><h3><span lang="de">Foto schicken</span><span lang="en">Send a photo</span><span lang="ru">Пришлите фото</span></h3><p><span lang="de">Schreiben Sie mir eine Instagram-Nachricht, gerne mit einem Foto Ihrer Haare.</span><span lang="en">Send me a message on Instagram, ideally with a photo of your hair.</span><span lang="ru">Напишите мне в Instagram, лучше сразу с фото ваших волос.</span></p></li>
+      <li class="scard rv"><span class="sn">2</span><h3><span lang="de">Preis erfahren</span><span lang="en">Get a price</span><span lang="ru">Узнайте цену</span></h3><p><span lang="de">Je nach Technik und Haarlänge sage ich Ihnen vorab, mit welchem Preis Sie rechnen können.</span><span lang="en">Depending on the technique and your hair length, I’ll tell you beforehand what it will cost.</span><span lang="ru">В зависимости от техники и длины волос я заранее назову ориентировочную стоимость.</span></p></li>
+      <li class="scard rv"><span class="sn">3</span><h3><span lang="de">Termin vereinbaren</span><span lang="en">Book your appointment</span><span lang="ru">Запишитесь</span></h3><p><span lang="de">Den Termin machen wir per Nachricht aus. Wenn Sie noch unsicher sind, beginnen wir mit einer Beratung: 30&nbsp;Minuten, 50&nbsp;CHF.</span><span lang="en">We arrange the date by message. If you’re not sure yet, we can start with a consultation: 30&nbsp;minutes, 50&nbsp;CHF.</span><span lang="ru">Время согласуем в переписке. Если вы пока сомневаетесь, можно начать с консультации: 30&nbsp;минут, 50&nbsp;CHF.</span></p></li>
+    </ol>
+    <div class="stepcta rv"><a class="btn solid" href="https://ig.me/m/elenavasilevskaya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span lang="de">Nachricht schreiben</span><span lang="en">Send a message</span><span lang="ru">Написать</span></a></div>
   </div>
 </section>
 
@@ -590,6 +697,7 @@ footer{padding:40px 0 56px}
   </div>
 </footer>
 
+<div class="ideasw" role="group" aria-label="Ideen" data-i18n="aria-label" data-de="Ideen" data-en="Ideas" data-ru="Идеи"><span class="iswl"><span lang="de">Ideen</span><span lang="en">Ideas</span><span lang="ru">Идеи</span></span><button type="button" data-ideas="1" aria-pressed="true"><span lang="de">An</span><span lang="en">On</span><span lang="ru">Вкл</span></button><button type="button" data-ideas="0" aria-pressed="false"><span lang="de">Aus</span><span lang="en">Off</span><span lang="ru">Выкл</span></button></div>
 <script>
 (function(){
 var root=document.documentElement;root.classList.add('js');
@@ -601,6 +709,10 @@ var T={de:['Elena Vasilevskaya, Coloristin in St. Gallen','Elena Vasilevskaya, C
 var q=new URLSearchParams(location.search).get('lang'),saved=null;try{saved=localStorage.getItem('ee_lang')}catch(e){}
 document.querySelectorAll('.langs button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang)})});
 setLang(['de','en','ru'].indexOf(q)>-1?q:(['de','en','ru'].indexOf(saved)>-1?saved:'de'));
+function setIdeas(v){root.classList.toggle('ideas',v);document.querySelectorAll('.ideasw button').forEach(function(b){b.setAttribute('aria-pressed',(b.dataset.ideas==='1')===v)});try{localStorage.setItem('ee_ideas',v?'1':'0')}catch(e){}}
+var qi=new URLSearchParams(location.search).get('ideen'),si=null;try{si=localStorage.getItem('ee_ideas')}catch(e){}
+document.querySelectorAll('.ideasw button').forEach(function(b){b.addEventListener('click',function(){setIdeas(b.dataset.ideas==='1')})});
+setIdeas(qi!==null?qi!=='0':si!=='0');
 document.querySelectorAll('.cmp').forEach(function(c){var r=c.querySelector('input');function u(){c.style.setProperty('--x',r.value+'%')}r.addEventListener('input',u);u()});
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
 document.querySelectorAll('.rv').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')});
