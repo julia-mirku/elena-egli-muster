@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Piazzolla:opsz,wght@8..30,300..500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero_hair.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero_hair.jpg" media="(min-width:641px)" fetchpriority="high"><link rel="preload" as="image" href="img/hero_hair_p.jpg" media="(max-width:640px)" fetchpriority="high">
 <style>
 /* Hallmark · v2.0.0 · theme: custom · texture: grain 0.05 · scroll: one pattern, toner strand golden to pearl (view timeline) · idea: "the colourist's violet toner: blonde reads clean on deep plum" · vibe: "deep plum, pearl light, real hair, unhurried" · paper: dark plum (toner) · display: Piazzolla light · accent: champagne blonde · axes: dark/roman-serif/warm · hero: full-bleed generated scene of airtouch blonde on plum, head on the calm left · signature: real works, each beside its strand · imagery: client photos 12 (Instagram), before/after 3 pairs (reel frames), generated 3 (Higgsfield: hero, toner, strands) */
 /* critique: one ground for the whole page so the hair carries the colour; type stays pearl and quiet; champagne only on the booking action */
@@ -291,13 +291,33 @@ footer{padding:48px 0 56px;border-top:1px solid var(--color-rule)}
   .ig small{display:none}
   .top .btn{display:none}
   .langs button{padding:5px 8px}
+  .draft{font-size:12px;line-height:1.35;padding:6px 16px}
   .hero{min-height:0;display:block}
-  .hero .scene{position:relative;inset:auto;height:62vw;min-height:250px}
-  .hero .scene img{object-position:50% 25%}
-  .htext{padding:28px 0 56px}
-  .hero .lead{font-size:18px;margin-top:18px}
-  .wgrid{grid-template-columns:minmax(0,1fr)}
-  .wcard .pair{height:auto;aspect-ratio:4/5}
+  .hero .scene{position:relative;inset:auto;height:min(51svh,118vw);min-height:280px}
+  .hero .scene img{object-position:50% 12%}
+  .htext{padding:22px 0 48px}
+  .hero h1{font-size:clamp(36px,10.4vw,44px);line-height:1.04}
+  .hero .lead{font-size:16px;margin-top:12px}
+  .cta{margin-top:20px;gap:10px}
+  .cta .btn{padding:14px 18px}
+  .hero .cta .btn.solid{flex:1 1 100%;justify-content:center}
+  .hero .cta .btn.ghost{display:none}
+  :root{--sec:52px}
+  .shead{margin-bottom:32px}
+  .wgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 12px}
+  .wcard{gap:10px}
+  .wcard .pair{height:auto;aspect-ratio:3/4.3;grid-template-columns:14px minmax(0,1fr);gap:5px}
+  .wcard .strand{border-radius:4px}
+  .wcard figcaption{padding-left:19px}
+  .wcard figcaption b{font-size:17px}
+  .wcard figcaption>span{font-size:13px}
+  .map{min-height:0;aspect-ratio:1/1}
+  .row b{font-size:19px}
+  .row{gap:14px}
+  .astats{gap:12px}
+  .astats span{font-size:13px}
+  .six blockquote{font-size:23px}
+  .vq blockquote{font-size:24px}
   .pcard{padding:26px 22px 10px}
   .vinfo{padding:26px 22px}
   .astats b{font-size:38px}
@@ -334,7 +354,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--color-rule)}
 
 <main id="start">
 <section class="hero">
-  <div class="scene"><img src="img/hero_hair.jpg" srcset="img/hero_hair_m.jpg 1400w, img/hero_hair.jpg 2400w" sizes="100vw" alt="" width="2400" height="1053" fetchpriority="high"></div>
+  <div class="scene"><picture><source media="(max-width:640px)" srcset="img/hero_hair_p.jpg" width="900" height="911"><img src="img/hero_hair.jpg" srcset="img/hero_hair_m.jpg 1400w, img/hero_hair.jpg 2400w" sizes="100vw" alt="" width="2400" height="1053" fetchpriority="high"></picture></div>
   <div class="wrap">
     <div class="htext">
       <h1><span lang="de">Farbe, die schön herauswächst</span><span lang="en">Colour that grows out beautifully</span><span lang="ru">Цвет, который красиво отрастает</span></h1>
