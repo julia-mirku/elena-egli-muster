@@ -13,7 +13,7 @@
 <link rel="preload" as="image" href="img/hero_hair.jpg" media="(min-width:641px)" fetchpriority="high"><link rel="preload" as="image" href="img/hero_hair_p.jpg" media="(max-width:640px)" fetchpriority="high">
 <style>
 /* Hallmark · v2.0.0 · theme: custom · texture: grain 0.05 · scroll: one pattern, toner strand golden to pearl (view timeline) · idea: "the colourist's violet toner: blonde reads clean on deep plum" · vibe: "deep plum, pearl light, real hair, unhurried" · paper: dark plum (toner) · display: Piazzolla light · accent: champagne blonde · axes: dark/roman-serif/warm · hero: full-bleed generated scene of airtouch blonde on plum, head on the calm left · signature: real works, each beside its strand · imagery: client photos 12 (Instagram), before/after 3 pairs (reel frames), generated 3 (Higgsfield: hero, toner, strands) */
-/* critique: plum ground with three soft sheets in her own hair colours: pearl blonde for works and prices, caramel for the six-month story; sheets float with rounded corners, no full-bleed stripes */
+/* critique: plum ground with three soft sheets in her own hair colours: pearl blonde for works, prices and the map, caramel for the six-month story; sheets float with rounded corners, no full-bleed stripes */
 /* waive 83: photo share above a third, the brief asks for many of her real works */
 :root{
   --color-paper:#2e1621;
@@ -259,9 +259,11 @@ nav.main a:hover{color:var(--color-ink)}
 .caramel{--color-paper:#c2834a;--color-paper-2:#cf955f;--color-ink:#2a1219;--color-ink-2:#3b1f26;--color-muted:#4f3129;--color-rule:rgba(42,18,25,.16);--color-rule-2:rgba(42,18,25,.26);--color-focus:#2a1219}
 .pearl .wcard .photo{outline-color:rgba(46,22,33,.08)}
 .pearl .pcard{box-shadow:0 1px 0 rgba(46,22,33,.04)}
+.pearl{--color-map-land:#e4dce1;--color-map-green:#d9dccf;--color-map-bld:#d5c9d0;--color-map-road:#f7f4f6;--color-map-major:#c7aebb;--color-map-water:#b7c3d3}
+.pearl .map{outline:1px solid var(--color-rule);outline-offset:-1px}
 
 /* footer */
-footer{padding:48px 0 56px;border-top:1px solid var(--color-rule)}
+footer{padding:40px 0 56px}
 .fbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;font-size:15px;color:var(--color-ink-2)}
 .fbar .fl{text-underline-offset:3px}
 .fbar .firm{display:block;font-size:12px;color:var(--color-muted);margin-top:2px}
@@ -486,7 +488,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--color-rule)}
   </div>
 </section>
 
-<section class="visit" id="anfahrt">
+<section class="visit sheet pearl" id="anfahrt">
   <div class="wrap">
     <div class="shead rv">
       <h2><span lang="de">Mitten in St.&nbsp;Gallen</span><span lang="en">In the centre of St.&nbsp;Gallen</span><span lang="ru">В самом центре Санкт-Галлена</span></h2>
