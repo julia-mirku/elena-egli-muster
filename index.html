@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Piazzolla:opsz,wght@8..30,300..500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero_hair.jpg" fetchpriority="high">
 <style>
-/* Hallmark · v2.0.0 · theme: custom · idea: "the colourist's violet toner: blonde reads clean on deep plum" · vibe: "deep plum, pearl light, real hair, unhurried" · paper: dark plum (toner) · display: Piazzolla light · accent: champagne blonde · axes: dark/roman-serif/warm · hero: full-bleed generated scene of airtouch blonde on plum, head on the calm left · signature: real works, each beside its strand · imagery: client photos 12 (Instagram), before/after 3 pairs (reel frames), generated 3 (Higgsfield: hero, toner, strands) */
+/* Hallmark · v2.0.0 · theme: custom · texture: grain 0.05 · scroll: one pattern, toner strand golden to pearl (view timeline) · idea: "the colourist's violet toner: blonde reads clean on deep plum" · vibe: "deep plum, pearl light, real hair, unhurried" · paper: dark plum (toner) · display: Piazzolla light · accent: champagne blonde · axes: dark/roman-serif/warm · hero: full-bleed generated scene of airtouch blonde on plum, head on the calm left · signature: real works, each beside its strand · imagery: client photos 12 (Instagram), before/after 3 pairs (reel frames), generated 3 (Higgsfield: hero, toner, strands) */
 /* critique: one ground for the whole page so the hair carries the colour; type stays pearl and quiet; champagne only on the booking action */
 /* waive 83: photo share above a third, the brief asks for many of her real works */
 :root{
@@ -45,6 +45,7 @@
   --gutter:clamp(20px,4vw,48px);
   --gap:24px;
   --sec:clamp(88px,11vw,152px);
+  --texture-opacity:.05;
   --dur-micro:120ms;--dur-short:220ms;--dur-long:420ms;
   --ease-out:cubic-bezier(.2,.7,.2,1);
 }
@@ -63,6 +64,9 @@ p{margin:0}
 :focus-visible{outline:2px solid var(--color-focus);outline-offset:3px}
 .lead{color:var(--color-ink-2);max-width:56ch}
 .shead{display:grid;gap:16px;margin-bottom:48px;max-width:760px}
+
+/* grain, one texture family, light specks on the dark ground */
+body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opacity:var(--texture-opacity);background-size:200px 200px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E")}
 
 /* draft bar */
 .draft{background:var(--color-paper-3);color:var(--color-ink-2);font-size:14px;text-align:center;padding:8px var(--gutter)}
@@ -123,6 +127,19 @@ nav.main a:hover{color:var(--color-ink)}
 .toner .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--color-scrim) 0%,var(--color-scrim) 30%,var(--color-scrim-0) 62%)}
 .toner .wrap{width:100%}
 .tbox{max-width:520px;display:grid;gap:36px}
+.tflex{display:grid;grid-template-columns:64px minmax(0,520px);gap:40px;align-items:stretch}
+.tstrand{position:relative;margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px}
+.tstrand .sx{position:relative;border-radius:8px;overflow:hidden;min-height:360px}
+.tstrand img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.tstrand .clean{opacity:1}
+.tstrand figcaption{font-size:12px;line-height:1.3;color:var(--color-ink-2)}
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .toner{view-timeline:--tone block}
+    .tstrand .clean{animation:tone linear both;animation-timeline:--tone;animation-range:entry 70% cover 55%}
+    @keyframes tone{from{opacity:0}to{opacity:1}}
+  }
+}
 .tlist{list-style:none;margin:0;padding:0;display:grid;gap:24px}
 .tlist li{display:grid;gap:4px;padding-top:20px;border-top:1px solid var(--color-rule-2)}
 .tlist b{font:400 22px/1.2 var(--font-display)}
@@ -262,6 +279,8 @@ footer{padding:48px 0 56px;border-top:1px solid var(--color-rule)}
   .toner{min-height:0}
   .toner .scene img{object-position:78% 50%}
   .toner .scene::after{background:var(--color-scrim)}
+  .tflex{grid-template-columns:48px minmax(0,1fr);gap:20px}
+  .tstrand figcaption{display:none}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -348,6 +367,8 @@ footer{padding:48px 0 56px;border-top:1px solid var(--color-rule)}
 <section class="toner" id="methode">
   <div class="scene"><img src="img/toner.jpg" alt="" loading="lazy" width="2400" height="1340"></div>
   <div class="wrap">
+    <div class="tflex">
+    <figure class="tstrand" aria-hidden="true"><div class="sx"><img src="img/strand_golden.jpg" alt="" loading="lazy" width="120" height="858"><img class="clean" src="img/strand_pearl.jpg" alt="" loading="lazy" width="120" height="858"></div><figcaption><span lang="de">Toner nimmt das Gelb</span><span lang="en">Toner takes out the yellow</span><span lang="ru">Тонер убирает желтизну</span></figcaption></figure>
     <div class="tbox rv">
       <h2><span lang="de">Nicht dem Trend folgen, sondern Ihrem Haar</span><span lang="en">Follow your hair, not the trend</span><span lang="ru">Не за трендом, а за вашими волосами</span></h2>
       <ul class="tlist">
@@ -355,6 +376,7 @@ footer{padding:48px 0 56px;border-top:1px solid var(--color-rule)}
         <li><b><span lang="de">Die passende Technik</span><span lang="en">The right technique</span><span lang="ru">Подходящая техника</span></b><span><span lang="de">Balayage, Airtouch, Highlights oder ein neuer Ton, je nachdem, was Ihr Haar braucht</span><span lang="en">Balayage, airtouch, highlights or a new shade, depending on what your hair needs</span><span lang="ru">Балаяж, аиртач, мелирование или новый цвет — то, что нужно именно вашим волосам</span></span></li>
         <li><b><span lang="de">Pflege und Schnitt</span><span lang="en">Care and cut</span><span lang="ru">Уход и стрижка</span></b><span><span lang="de">Mit L’Oréal Professionnel und Kérastase, damit die Farbe lange glänzt</span><span lang="en">With L’Oréal Professionnel and Kérastase, so the colour keeps its shine</span><span lang="ru">С L’Oréal Professionnel и Kérastase, чтобы цвет долго сиял</span></span></li>
       </ul>
+    </div>
     </div>
   </div>
 </section>
