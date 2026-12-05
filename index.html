@@ -606,6 +606,13 @@ nav.main a{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
 .scard{background:linear-gradient(165deg,rgba(219,199,201,.17),rgba(219,199,201,.09)),var(--color-paper-2)}
 .scard:hover{background:linear-gradient(165deg,rgba(219,199,201,.24),rgba(219,199,201,.13)),var(--color-paper-2)}
 .voice::before{content:none}
+/* v16: no lone word on the last line anywhere */
+p,li,blockquote,figcaption,small,dd,dt,label,.lead,.note,.note *,.scard p,.tline li>span,.vinfo *,.draft{text-wrap:pretty}
+h1,h2,h3,b,strong,.btn,.wcard b,.fanname b,.pname,.tline b{text-wrap:balance}
+/* v16: sizes so that the glued last two words always fit */
+@media (min-width:1101px){.hero h1{font-size:clamp(48px,6.4vw,78px)}}
+@media (min-width:641px) and (max-width:1100px){.scard{padding:24px 20px}.scard h3{font-size:20px}}
+@media (max-width:440px){.pcard .row{gap:10px}.pcard .row>span>span[lang]{font-size:15px}.pcard .row>b{font-size:15px;white-space:nowrap}.visit h2{font-size:32px}}
 </style>
 </head>
 <body>
@@ -836,6 +843,33 @@ var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es
 document.querySelectorAll('.rv').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')});
 var go='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');go.unobserve(e.target)}})},{threshold:.6}):null;
 document.querySelectorAll('.tline').forEach(function(el){if(go)go.observe(el);else el.classList.add('on')});
+})();
+</script>
+<script>
+/* v16: glue the last two words of every paragraph, label and line together so no word is ever left alone on a line */
+(function(){
+var SEL='h1,h2,h3,p,li,blockquote,figcaption,small,b,dd,dt,label,.lead,.logo b,.logo small,.firm,.astats>div,.row>span';
+var seen=new Set();
+document.querySelectorAll(SEL).forEach(function(el){
+  if(el.closest('.vh,script,style,svg'))return;
+  /* collect text nodes in order, split into segments at <br> and at nested blocks */
+  var segs=[[]];
+  (function walk(n){for(var c=n.firstChild;c;c=c.nextSibling){
+    if(c.nodeType===3){if(c.textContent.trim())segs[segs.length-1].push(c)}
+    else if(c.nodeName==='BR'){segs.push([])}
+    else if(c.nodeType===1){if(/^(SVG|svg|SCRIPT|STYLE|IMG)$/.test(c.nodeName)||c.classList.contains('vh'))continue;
+      var blk=c.hasAttribute('lang')||!/^inline/.test(getComputedStyle(c).display)||getComputedStyle(c).display==='inline-block';
+      if(blk)segs.push([]); walk(c); if(blk)segs.push([])}
+  }})(el);
+  segs.forEach(function(seg){
+    if(!seg.length)return;
+    var t=seg[seg.length-1]; if(seen.has(t))return; seen.add(t);
+    var txt=t.textContent, m=txt.match(/(\S)([  ]+)(\S+)(\s*)$/);
+    if(m){t.textContent=txt.slice(0,m.index+1)+' '+m[3]+m[4];return}
+    /* last word sits alone in this node: glue it to the previous text node of the segment */
+    if(seg.length>1){var pv=seg[seg.length-2]; pv.textContent=pv.textContent.replace(/[ ]+$/,' '); if(/^\s/.test(txt))t.textContent=txt.replace(/^\s+/,'')}
+  });
+});
 })();
 </script>
 </body>
