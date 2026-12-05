@@ -431,8 +431,9 @@ footer .logo small{font-size:12px;margin-top:0}
 @media (min-width:641px){.fbar{justify-content:flex-end}}
 
 /* one reveal */
-.js .rv{opacity:0;transform:translateY(14px);transition:opacity var(--dur-long) var(--ease-out),transform var(--dur-long) var(--ease-out)}
-.js .rv.in{opacity:1;transform:none}
+.js .rv{transition:opacity var(--dur-long) var(--ease-out),transform var(--dur-long) var(--ease-out)}
+.js .rv:not(.in){opacity:0;transform:translateY(14px)}
+.js .pcard.rv.in{transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
 
 @media (max-width:1240px){nav.main{display:none}.mnav{display:block}}
