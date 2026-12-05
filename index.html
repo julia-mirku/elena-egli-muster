@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Piazzolla:opsz,wght@8..30,300..500&family=Onest:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/hero_bowl.jpg" media="(min-width:1101px)" fetchpriority="high"><link rel="preload" as="image" href="img/hero_bowl_p.jpg" media="(max-width:1100px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero_salon.jpg" media="(min-width:641px)" fetchpriority="high"><link rel="preload" as="image" href="img/hero_salon_p.jpg" media="(max-width:640px)" fetchpriority="high">
 <style>
 /* Hallmark · v2.0.0 · theme: custom · texture: grain 0.05 · scroll: one pattern, toner strand golden to pearl (view timeline) · idea: "the colourist's violet toner: blonde reads clean on deep plum" · vibe: "deep plum, pearl light, real hair, unhurried" · paper: dark plum (toner) · display: Piazzolla light · accent: champagne blonde · axes: dark/roman-serif/warm · hero: full-bleed generated scene of airtouch blonde on plum, head on the calm left · signature: real works, each beside its strand · imagery: client photos 12 (Instagram), before/after 3 pairs (reel frames), generated 3 (Higgsfield: hero, toner, strands) */
 /* critique: plum ground with three soft sheets in her own hair colours: pearl blonde for works, prices and the map, dusty rose for the six-month story; sheets float with rounded corners, no full-bleed stripes */
@@ -546,6 +546,60 @@ footer .logo small{font-size:12px;margin-top:0}
   .hero h1{font-size:clamp(44px,5.4vw,76px)}
   .htext{padding:40px 0}
 }
+
+/* v14 premium: Icon Nails manner. Palette from the salon scene: plum #2e1621, aubergine #482735, dusty rose #c9a2a6, champagne gold #d8b682 */
+:root{--gold-1:#f2dcb0;--gold-2:#d8b682;--gold-3:#b8925c;--gold-line:linear-gradient(90deg,#b8925c,#f2dcb0 50%,#c9a26c)}
+body{background:radial-gradient(900px 700px at 88% 8%,rgba(122,62,92,.30),transparent 70%),radial-gradient(1000px 800px at 4% 62%,rgba(96,48,74,.26),transparent 70%),url(img/tex_plaster.jpg) center/cover no-repeat,var(--color-paper);background-attachment:fixed}
+body::after{opacity:.025}
+.sheet.pearl{background:radial-gradient(900px 520px at 100% 0%,rgba(248,244,243,.9),transparent 70%),linear-gradient(165deg,rgba(243,238,236,.35),rgba(228,216,218,.55)),url(img/tex_paper.jpg) center/cover,#f0eae9}
+.sheet.rose{background:radial-gradient(900px 520px at 0% 0%,rgba(228,211,213,.85),transparent 70%),linear-gradient(165deg,rgba(214,190,193,.72),rgba(201,176,180,.82)),url(img/tex_paper.jpg) center/cover,#d8c3c5}
+.sheet{box-shadow:inset 0 14px 28px -20px rgba(46,22,33,.35),inset 0 -14px 28px -20px rgba(46,22,33,.3)}
+/* wordmark with letter-spacing */
+.logo b{font:300 17px/1.1 var(--font-display);letter-spacing:.32em;text-transform:uppercase}
+.logo small{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);margin-top:6px}
+nav.main a{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+/* metallic accent buttons */
+.btn.solid{background:linear-gradient(135deg,#f2dcb0 0%,#d8b682 48%,#ead0a0 100%);color:#2e1621;box-shadow:0 8px 22px -12px rgba(216,182,130,.55)}
+.btn.solid:hover{background:linear-gradient(135deg,#f7e6c4 0%,#e2c291 48%,#f2dcb0 100%)}
+.sheet .btn.solid,.rose .btn.solid{box-shadow:none}
+.hero .btn,.top .btn{border-radius:var(--radius-pill);font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding:16px 26px}
+.top .btn.hbook{padding:11px 20px;font-size:12px}
+.hero .btn.ghost{background:rgba(46,22,33,.35);border-color:rgba(216,182,130,.55);color:var(--gold-1)}
+.hero .btn.ghost:hover{background:rgba(216,182,130,.14);border-color:var(--gold-2)}
+/* hero: one salon scene edge to edge, a plum panel on the left flows into it */
+.hero{min-height:calc(100svh - 76px - 40px)}
+.hero .scene{left:0!important;-webkit-mask-image:linear-gradient(180deg,#000 84%,transparent 100%)!important;mask-image:linear-gradient(180deg,#000 84%,transparent 100%)!important}
+.hero .scene img{object-position:62% 55%}
+.hero .scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(46,22,33,.94) 0,rgba(46,22,33,.82) 26%,rgba(46,22,33,.42) 48%,rgba(46,22,33,.08) 68%,rgba(46,22,33,0) 100%)}
+.kicker{display:flex;align-items:center;gap:16px;margin-bottom:28px;font:500 12px/1.2 var(--font-body);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-2)}
+.kicker::before{content:"";width:48px;height:1px;background:var(--gold-line);flex:none}
+.hero h1{font-weight:300;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--gold-1)}
+.hero .lead{color:rgba(246,237,228,.8);font-size:18px;max-width:34ch}
+.hero .cta{margin-top:40px}
+.open{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--color-muted);gap:14px}
+.open::before{width:24px;height:1px;border-radius:0;background:var(--gold-line)}
+.hero .open{margin-top:28px}
+.vinfo .open::before{display:none}
+/* section titles get the same thin gold line above */
+.shead h2::before,.tbox h2::before{content:"";display:block;width:48px;height:1px;margin-bottom:22px;background:var(--gold-line)}
+@media (max-width:1100px){
+  .hero .btn{font-size:12px;letter-spacing:.1em;padding:15px 20px;white-space:nowrap}
+}
+@media (max-width:640px){
+  .hero .scene::after{background:linear-gradient(180deg,rgba(46,22,33,0) 55%,rgba(46,22,33,.55) 85%,rgba(46,22,33,.9) 100%)}
+}
+@media (max-width:640px){
+  .logo b{font-size:13px;letter-spacing:.22em}
+  .logo small{font-size:9.5px;letter-spacing:.18em;margin-top:4px}
+  .kicker{font-size:11px;letter-spacing:.24em;margin-bottom:16px;gap:12px}
+  .kicker::before{width:32px}
+  .hero .btn{padding:15px 18px;font-size:12px;letter-spacing:.12em}
+  .top .btn.hbook{padding:0 14px;font-size:11px;letter-spacing:.12em}
+  .hero .lead{font-size:16px}
+  .shead h2::before,.tbox h2::before{margin-bottom:16px;width:36px}
+}
+@media (min-width:641px) and (max-width:1100px){.hero{display:flex;min-height:min(900px,calc(100svh - 120px))}.hero .scene{position:absolute;inset:0;min-height:0}.hero .scene img{object-position:78% 60%}.hero .scene::after{background:linear-gradient(90deg,rgba(46,22,33,.95) 0,rgba(46,22,33,.85) 38%,rgba(46,22,33,.35) 62%,rgba(46,22,33,0) 85%)}.hero .wrap{width:100%;margin:0 auto}.htext{max-width:420px}.hero .lead{font-size:16px}}
 </style>
 </head>
 <body>
@@ -581,10 +635,11 @@ footer .logo small{font-size:12px;margin-top:0}
 
 <main id="start">
 <section class="hero">
-  <div class="scene"><picture><source media="(max-width:1100px)" srcset="img/hero_bowl_p.jpg" width="900" height="1100"><img src="img/hero_bowl.jpg" srcset="img/hero_bowl_m.jpg 1400w, img/hero_bowl.jpg 2400w" sizes="100vw" alt="" width="2400" height="1800" fetchpriority="high"></picture></div>
+  <div class="scene"><picture><source media="(max-width:640px)" srcset="img/hero_salon_p.jpg" width="900" height="1152"><img src="img/hero_salon.jpg" srcset="img/hero_salon_m.jpg 1400w, img/hero_salon.jpg 2400w" sizes="100vw" alt="" width="2400" height="1340" fetchpriority="high"></picture></div>
   <div class="wrap">
     <div class="htext">
-      <h1><span lang="de">Farbe, die schön herauswächst</span><span lang="en">Colour that grows out beautifully</span><span lang="ru">Цвет, который красиво отрастает</span></h1>
+      <p class="kicker">Hair Aesthetics</p>
+      <h1><span lang="de">Farbe, die schön <em>herauswächst</em></span><span lang="en">Colour that grows out <em>beautifully</em></span><span lang="ru">Цвет, который <em>красиво отрастает</em></span></h1>
       <p class="lead"><span lang="de">Balayage, Airtouch und Blondtöne – schön am ersten Tag und noch Monate später</span><span lang="en">Balayage, AirTouch and blonde that look just as good months later as on day one</span><span lang="ru">Балаяж, аиртач и блонд, которые радуют и в первый день, и спустя месяцы</span></p>
       <div class="cta">
         <a class="btn solid glint" href="https://ig.me/m/elenavasilevskaya" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span lang="de">Termin über Instagram anfragen</span><span lang="en">Book via Instagram</span><span lang="ru">Записаться через Instagram</span></a>
