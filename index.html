@@ -893,7 +893,7 @@ html:not(.tex0) .sheet.rose{background:radial-gradient(900px 520px at 0% 0%,rgba
 function set(v){d.classList.toggle('tex0',v==='now');w.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.bg===v?'true':'false')})}
 set(/[?&]bg=now/.test(location.search)?'now':'new');
 w.addEventListener('click',function(e){var x=e.target.closest('button');if(x)set(x.dataset.bg)});
-function pos(){if(h)w.style.top=(Math.max(0,h.getBoundingClientRect().bottom)+10)+'px'}
+function pos(){var y=h?h.getBoundingClientRect().bottom:0,n=document.querySelector('nav.mnav');if(n&&n.offsetParent!==null){var r=n.getBoundingClientRect();if(r.top<y+4&&r.bottom>y)y=r.bottom}w.style.top=(Math.max(0,y)+10)+'px'}
 pos();addEventListener('scroll',pos,{passive:true});addEventListener('resize',pos)})();</script>
 </body>
 </html>
