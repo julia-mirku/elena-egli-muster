@@ -902,7 +902,7 @@ document.querySelectorAll(SEL).forEach(function(el){
 <script>(function(){var h=document.querySelector('header.top'),t=document.querySelector('.toner');if(!t)return;
 function f(){if(h)document.documentElement.style.setProperty('--hh',h.offsetHeight+'px');var w=innerWidth>1100&&t.clientWidth/t.clientHeight>2.2792;t.classList.toggle('wide',w);t.style.setProperty('--th',t.clientHeight)}
 f();addEventListener('resize',f);addEventListener('load',f)})();</script>
-<style id="fon-schalter">/* 06.12 Юля: «Фактуру 1 определенно точно ставим». Переключатель: Фактура 1 (по умолчанию) / Сейчас (бумага tex_paper) */
+<style id="fon-schalter">/* 06.12 Юля: «Фактуру 1 определенно точно ставим»; v29 «и там фактура 1» — постоянно, без переключателя */
 html:not(.tex0) .sheet.pearl{background:radial-gradient(900px 520px at 100% 0%,rgba(250,247,246,.5),transparent 70%),linear-gradient(165deg,#f8f3f1,#efe7e8),url(img/bg_putz.webp) 0 0/640px 640px repeat,#f0eae9;background-blend-mode:normal,multiply,normal}
 html:not(.tex0) .sheet.rose{background:radial-gradient(900px 520px at 0% 0%,rgba(230,214,216,.45),transparent 70%),linear-gradient(165deg,#dfcbcd,#d6c1c4),url(img/bg_putz.webp) 0 0/640px 640px repeat,#d8c3c5;background-blend-mode:normal,multiply,normal}
 .fon-sw{position:fixed;right:16px;top:130px;z-index:55;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;border-radius:99px;background:rgba(251,248,247,.96);border:1px solid rgba(46,22,33,.14);box-shadow:0 12px 30px -18px rgba(20,8,14,.6);font:500 13px/1 var(--font-body);color:#5e4450}
@@ -912,12 +912,6 @@ html:not(.tex0) .sheet.rose{background:radial-gradient(900px 520px at 0% 0%,rgba
 .fon-sw button[aria-pressed="true"]{background:#2e1621;border-color:#2e1621;color:#fff}
 @media(max-width:900px){.fon-sw{right:10px;font-size:12.5px}.fon-sw button{padding:7px 11px}}
 </style>
-<div class="fon-sw" id="fonSw" role="group" aria-label="Фон"><span>Фон:</span><button type="button" data-bg="new" aria-pressed="true">Фактура 1</button><button type="button" data-bg="now" aria-pressed="false">Сейчас</button></div>
-<script>(function(){var d=document.documentElement,w=document.getElementById('fonSw'),h=document.querySelector('header.top');
-function set(v){d.classList.toggle('tex0',v==='now');w.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.bg===v?'true':'false')})}
-set(/[?&]bg=now/.test(location.search)?'now':'new');
-w.addEventListener('click',function(e){var x=e.target.closest('button');if(x)set(x.dataset.bg)});
-function pos(){var y=h?h.getBoundingClientRect().bottom:0,n=document.querySelector('nav.mnav');if(n&&n.offsetParent!==null){var r=n.getBoundingClientRect();if(r.top<y+4&&r.bottom>y)y=r.bottom}w.style.top=(Math.max(0,y)+10)+'px'}
-pos();addEventListener('scroll',pos,{passive:true});addEventListener('resize',pos)})();</script>
+
 </body>
 </html>
